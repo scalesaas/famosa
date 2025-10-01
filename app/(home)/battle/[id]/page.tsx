@@ -124,7 +124,7 @@ export default async function BattlePage({ params }: { params: { id: string } })
           <div className="text-center">
             <h1 className="text-2xl font-bold text-red-400 mb-4">Battle Not Found</h1>
             <p className="text-gray-400 mb-6">The battle you're looking for doesn't exist or has been removed.</p>
-            <a href="/battles" className="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all">
+            <a href="/battle" className="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-3 rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all">
               Browse Active Battles
             </a>
           </div>

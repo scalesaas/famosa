@@ -341,13 +341,13 @@ export default function BattleContent({ battle, isActive, hasEnded }: BattleCont
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <Link href="/battles" className="p-2 hover:bg-white/10 rounded-xl transition-colors">
-                <ArrowLeft className="w-6 h-6 text-gray-400 hover:text-white" />
+                <ArrowLeft className="md:w-6 md:h-6 h-4 w-4 text-gray-400 hover:text-white" />
               </Link>
               <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-xl">
-                <Crown className="w-7 h-7 text-white" />
+                <Crown className="md:w-7 md:h-7 w-6 h-4 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-black text-white">{battleData.title}</h1>
+                <h1 className=" text-sm md:text-2xl font-black text-white">{battleData.title}</h1>
                 <div className="flex items-center gap-4 text-gray-400 text-sm">
                   <span className="capitalize">{battleData.category}</span>
                   <span>•</span>
@@ -384,7 +384,7 @@ export default function BattleContent({ battle, isActive, hasEnded }: BattleCont
         
         {/* Battle Description */}
         <div className="text-center mb-12">
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             {battleData.description}
           </p>
         </div>
