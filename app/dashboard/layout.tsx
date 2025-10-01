@@ -1,8 +1,8 @@
 // app/dashboard/layout.tsx
 "use client";
 import React from "react";
-import Navbar from "../navbar/navbar";
 import PrivateRoute from "@/components/editor/PrivateRoute";
+import FamosaFooter from "@/components/Footer";
 
 export default function DashboardLayout({
   children, // will be a page or nested layout
@@ -12,9 +12,10 @@ export default function DashboardLayout({
   return (
     <PrivateRoute>
       <section>
-        <Navbar />
         {children}
       </section>
+       <FamosaFooter />
     </PrivateRoute>
+   
   );
 }

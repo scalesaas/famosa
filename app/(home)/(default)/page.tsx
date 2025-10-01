@@ -1,390 +1,442 @@
 "use client"
-import { Github, Mail, Phone, Projector , ExternalLink, MapPin, Calendar, Briefcase, GraduationCap, Code, Award, ShoppingBag, BookOpen, Menu, X, Linkedin, CarTaxiFront, ShoppingBagIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Star, Users, Trophy, Zap, Shield, Heart, TrendingUp, Crown, Sparkles, Award, Github, Instagram, Vote, Coins, User, Menu, X, Camera, Flame, ArrowRight, Play } from 'lucide-react';
+import FamosaFooter from '@/components/Footer';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-export default function Page() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+export default function FamosaHomepage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
 
   return (
-     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
-       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/50 ">
-        <div className="max-w-6xl mx-auto px-6 py-4">
+    <div className="min-h-screen bg-black text-white overflow-hidden relative">
+      {/* Dynamic gradient background */}
+      <div 
+        className="fixed inset-0 opacity-30 transition-all duration-1000 ease-out"
+        style={{
+          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, 
+            rgba(147, 51, 234, 0.15), 
+            rgba(219, 39, 119, 0.1), 
+            transparent 40%)`
+        }}
+      />
+
+      {/* Floating Instagram logos */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 animate-float">
+          <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-2xl">
+            <Instagram className="w-6 h-6 text-white" />
+          </div>
+        </div>
+        <div className="absolute top-40 right-20 animate-float-delayed">
+          <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-red-500 rounded-xl flex items-center justify-center shadow-xl">
+            <Camera className="w-4 h-4 text-white" />
+          </div>
+        </div>
+        <div className="absolute bottom-40 left-20 animate-bounce-slow">
+          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center shadow-xl">
+            <Heart className="w-5 h-5 text-white" />
+          </div>
+        </div>
+        <div className="absolute top-1/2 right-10 animate-pulse">
+          <div className="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-500 rounded-3xl flex items-center justify-center shadow-2xl">
+            <Flame className="w-7 h-7 text-white" />
+          </div>
+        </div>
+      </div>
+
+      {/* Floating comparison preview */}
+      <div className="fixed top-20 right-10 z-10 animate-float hidden lg:block">
+        <div className="bg-black/60 backdrop-blur-xl rounded-3xl p-4 border border-white/10 shadow-2xl">
+          <div className="flex items-center gap-4">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mb-2 relative">
+                <User className="w-8 h-8 text-white" />
+                <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold">
+                  1.2K
+                </div>
+              </div>
+              <div className="text-xs text-red-400 font-medium">RED</div>
+            </div>
+            <div className="bg-gradient-to-r from-purple-500 to-pink-500 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm animate-pulse">
+              VS
+            </div>
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mb-2 relative">
+                <User className="w-8 h-8 text-white" />
+                <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-xs font-bold">
+                  856
+                </div>
+              </div>
+              <div className="text-xs text-blue-400 font-medium">BLUE</div>
+            </div>
+          </div>
+          <div className="mt-3 text-xs text-gray-400 text-center">Live Battle</div>
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="relative z-50 bg-black/80 backdrop-blur-2xl border-b border-white/5">
+        <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="text-xl font-light text-slate-900">Ashish Rohilla</div>
-            
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-   <Link href={"products"}>
-                <Button variant={"outline"} className="text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-2">
-                  <BookOpen className="w-4 h-4" />
-                  Products
-                </Button>
-                </Link>      
-                   <Link href={"projects"}>
-                <Button variant={"outline"} className="text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-2">
-                  <Projector className="w-4 h-4" />
-                  Projects
-                </Button>
-                </Link>
-                
-                
-                      <Link href={"blogs"}>
-                <Button variant={"outline"} className="text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-2">
-                  <BookOpen className="w-4 h-4" />
-                  Blog
-                </Button>
-                </Link>
-             
+            <div className="flex items-center space-x-3">
+              <div className="relative">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-xl">
+                  <Crown className="w-7 h-7 text-white" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full animate-ping"></div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full"></div>
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
+                  Famosa
+                </h1>
+                <p className="text-xs text-gray-400">Profile Battles</p>
+              </div>
             </div>
 
-            {/* Mobile Menu Toggle */}
+            <div className="hidden md:flex items-center space-x-8">
+              <a href="#features" className="text-gray-300 hover:text-white transition-all hover:scale-105">Features</a>
+              <a href="#battles" className="text-gray-300 hover:text-white transition-all hover:scale-105">Battles</a>
+              <a href="#pricing" className="text-gray-300 hover:text-white transition-all hover:scale-105">Pricing</a>
+              <Link href="/dashboard" rel="noopener noreferrer">
+              
+              <button className="bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 rounded-full font-semibold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-lg">
+                Launch App
+              </button>
+              </Link>
+            </div>
+
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors"
+              className="md:hidden p-2 rounded-xl hover:bg-white/10 transition-colors"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-
-          {/* Mobile Navigation */}
-          {isMenuOpen && (
-            <div className="md:hidden mt-4 pb-4 flex justify-end  border-t border-slate-200 pt-4">
-              <div className="grid grid-cols-1 grid-flow-row   space-y-4">
-                 <Link href={"products"}>
-                <Button variant={"outline"} className="text-slate-600 hover:text-blue-600 transition-colors flex justify-end gap-2">
-                  <  ShoppingBagIcon  className="w-4 h-4" />
-                  Products
-                </Button>
-                </Link>
-                <Link className='flex justify-end' href={"blogs"}>
-                <Button variant={"outline"} className="text-slate-600 hover:text-blue-600 transition-colors flex justify-end gap-2">
-                  <BookOpen className="w-4 h-4" />
-                  Blog
-                </Button>
-                </Link>
-           
-              </div>
-            </div>
-          )}
         </div>
       </nav>
-      {/* Subtle notebook binding */}
-      <div className="fixed  lg:left-[300px] left-6 top-0 bottom-0 w-px bg-red-500/30"></div>
-      <div className="fixed  lg:left-[308px] left-7 top-0 bottom-0 w-px bg-red-500/30"></div>
-      <div className="fixed lg:left-[270px] left-10 top-4 bottom-12">
-        {Array.from({ length: 20 }).map((_, i) => (
-          <div key={i} className="w-2 h-2 rounded-full bg-slate-500/40 mb-12 shadow-sm"></div>
-        ))}
-      </div>
 
-      {/* Main content */}
-      <div className="pl-20 pr-8 mt-8 py-16 max-w-5xl mx-auto">
-        
-        {/* Header */}
-        <header className="mb-16">                                                                                                                                                              
-          <div className="relative">                                                                             
-            <h1 className="text-5xl font-extralight text-slate-900 mb-3 tracking-tight leading-tight">
-              Ashish Rohilla
-            </h1>
-            <div className="absolute -left-4 top-0 w-1 h-16 bg-gradient-to-b from-blue-400 to-purple-400 rounded-full"></div>
-          </div>
-          <p className="text-2xl text-slate-600 mb-8 font-light">
-            Full Stack Developer & Devops Engineer                                          
-          </p>
-          
-          <div className="flex flex-wrap gap-8 text-slate-600">
-            <a href="mailto:ashishrohilla510@gmail.com" className="flex items-center gap-3 hover:text-blue-600 transition-colors group">
-              <Mail className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              <span className="text-sm">ashishrohilla510@gmail.com</span>
-            </a>
-            <div className="flex items-center gap-3">
-              <Phone className="w-5 h-5" />
-              <span className="text-sm">9588368052</span>
+      {/* Hero Section */}
+      <section className="relative py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-full px-4 py-2 mb-8">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-purple-300">🔥 Trending Now</span>
             </div>
-            <a href="https://github.com/ashurohilla" className="flex items-center gap-3 hover:text-blue-600 transition-colors group">
-              <Github className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              <span className="text-sm">github.com/ashurohilla</span>
-            </a>
-            <a href="https://www.linkedin.com/in/ashish-rohilla-3200011ba/" className="flex items-center gap-3 hover:text-blue-600 transition-colors group">
-              <Linkedin className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              <span className="text-sm">linkedin</span>
-            </a>
-          </div>
-        </header>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          
-          {/* Left Column */}
-          <div className="lg:col-span-2 space-y-12">
             
-            {/* Experience */}
-            <section>
-              <div className="flex items-center gap-3 mb-8">
-                <Briefcase className="w-6 h-6 text-blue-500" />
-                <h2 className="text-3xl font-light text-slate-800">Experience</h2>
-              </div>
-              
-              <div className="space-y-8">
-                {/* Current Role */}
-                <div className="relative pl-8 border-l-2 border-blue-200">
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full shadow-lg"></div>
-                  <div className="bg-white/70 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-blue-200/50">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-medium text-slate-900">Developer</h3>
-                        <p className="text-blue-600 font-medium">Decimal Technologies</p>
-                      </div>
-                      <div className="text-sm text-slate-500 mt-2 sm:mt-0 sm:text-right">
-                        <p className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          Dec 2024 – Present
-                        </p>
-                        <p className="flex items-center gap-1 mt-1">
-                          <MapPin className="w-4 h-4" />
-                          Gurugram
-                        </p>
-                      </div>
-                    </div>
-                    <ul className="space-y-3 text-slate-700 text-sm leading-relaxed">
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Developed and deployed innovative no-code solutions for banking fintech applications, reducing development time by 70%</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Designed and managed APIs for seamless banking system integration with enhanced reliability</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Streamlined workflows ensuring secure access to sensitive financial data</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Previous Role */}
-                <div className="relative pl-8 border-l-2 border-orange-200">
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-orange-400 rounded-full"></div>
-                  <div className="bg-white/50 p-6 rounded-xl border border-orange-200/50">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-medium text-slate-900">DevOps & Full-Stack Intern</h3>
-                        <p className="text-slate-600 font-medium">Diana Advance Tech Academy</p>
-                      </div>
-                      <div className="text-sm text-slate-500 mt-2 sm:mt-0 sm:text-right">
-                        <p className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          May 2023 – Aug 2023
-                        </p>
-                        <p className="flex items-center gap-1 mt-1">
-                          <MapPin className="w-4 h-4" />
-                          Remote, London
-                        </p>
-                      </div>
-                    </div>
-                    <ul className="space-y-2 text-slate-700 text-sm leading-relaxed">
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Deployed microservices using Django REST framework and Docker for horizontal scaling</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Implemented CI/CD pipelines with GitLab for automated testing and deployment</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Developed cross-platform desktop app with Electron.js for employee activity tracking</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 bg-slate-400 rounded-full mt-2 flex-shrink-0"></div>
-                        <span>Optimized PostgreSQL queries, reducing API latency by 15%</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Projects */}
-            <section>
-              <div className="flex items-center gap-3 mb-8">
-                <Code className="w-6 h-6 text-purple-500" />
-                <h2 className="text-3xl font-light text-slate-800">Featured Projects</h2>
-              </div>
-              
-              <div className="grid gap-6">
-                
-                <div className="group bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-slate-200/50 hover:shadow-lg hover:border-slate-300/50 transition-all duration-300">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">Hardware Garage</h3>
-                    <Link  href={"/blogs"}>
-                    <ExternalLink className="w-5 h-5 text-slate-400 group-hover:text-blue-500 transition-colors" />
-                    </Link>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {['Django', 'Next.js', 'PostgreSQL', 'Tailwind', 'Docker'].map((tech) => (
-                      <span key={tech} className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded-full">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <ul className="space-y-2 text-slate-700 text-sm">
-                    <li>• Full-stack hardware blogging platform with modern architecture</li>
-                    <li>• Automated image handling with Supabase APIs</li>
-                    <li>• Dockerized deployment with GitHub Actions CI/CD</li>
-                  </ul>
-                </div>
-
-                <div className="group bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-slate-200/50 hover:shadow-lg hover:border-slate-300/50 transition-all duration-300">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-xl font-semibold text-slate-900 group-hover:text-purple-600 transition-colors">Microservices Infrastructure</h3>
-                    <Link target='_blank' href={"https://github.com/ashurohilla/ArchEngineInfra"}>
-                    <ExternalLink className="w-5 h-5 text-slate-400 group-hover:text-purple-500 transition-colors" />
-                    </Link>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {['Go', 'Kubernetes', 'Docker', 'RabbitMQ', 'Next.js'].map((tech) => (
-                      <span key={tech} className="px-3 py-1 text-xs font-medium bg-purple-100 text-purple-700 rounded-full">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <ul className="space-y-2 text-slate-700 text-sm">
-                    <li>• AI agent generator with PDF/URL support</li>
-                    <li>• Container orchestration with Kubernetes</li>
-                    <li>• Async messaging with RabbitMQ</li>
-                  </ul>
-                </div>
-
-                <div className="group bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-slate-200/50 hover:shadow-lg hover:border-slate-300/50 transition-all duration-300">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-xl font-semibold text-slate-900 group-hover:text-green-600 transition-colors">AWS EKS 3-Tier Deployment</h3>
-                    <Link href={"https://github.com/ashurohilla/devopsinfra_ci_cd"} target='_blank'>
-                    <ExternalLink className="w-5 h-5 text-slate-400 group-hover:text-green-500 transition-colors" />
-                    </Link>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {['AWS EKS', 'Terraform', 'Ansible', 'Prometheus', 'Grafana'].map((tech) => (
-                      <span key={tech} className="px-3 py-1 text-xs font-medium bg-green-100 text-green-700 rounded-full">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <ul className="space-y-2 text-slate-700 text-sm">
-                    <li>• Production-ready 3-tier application on AWS</li>
-                    <li>• Infrastructure as Code with Terraform</li>
-                    <li>• Real-time monitoring and alerting</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          {/* Right Sidebar */}
-          <div className="space-y-8">
+            <h1 className="text-6xl md:text-8xl font-black mb-8 leading-none">
+              <span className="block text-white">PROFILE</span>
+              <span className="block bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+                BATTLES
+              </span>
+            </h1>
             
-            {/* Education */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <GraduationCap className="w-5 h-5 text-green-500" />
-                <h2 className="text-2xl font-light text-slate-800">Education</h2>
+            <p className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed max-w-3xl mx-auto">
+              Create epic showdowns between Instagram profiles. 
+              <span className="text-purple-400 font-semibold"> Let your community decide </span>
+              who's the ultimate winner.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+              <button className="group bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-4 rounded-2xl text-lg font-bold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-2xl flex items-center gap-3">
+                Create Battle
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button className="group bg-white/10 backdrop-blur-sm px-8 py-4 rounded-2xl text-lg font-semibold border border-white/20 hover:bg-white/20 transition-all flex items-center gap-3">
+                <Play className="w-5 h-5" />
+                Watch Demo
+              </button>
+            </div>
+
+            {/* Live stats with animation */}
+            <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-black text-purple-400 mb-1 counter">12.5K</div>
+                <div className="text-gray-400 text-sm">Battles Created</div>
               </div>
-              <div className="bg-white/70 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-slate-200/50">
-                <h3 className="font-semibold text-slate-900 mb-2">B.Tech in AI & ML</h3>
-              <p className="text-slate-600 text-sm mb-2">Panipat Institute of Engineering and Technology</p>
-                <div className="flex items-center justify-between text-sm text-slate-500">
-                  <span>CGPA: 8.13/10.00</span>
-                  <span>June 2024</span>
-                </div>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-black text-pink-400 mb-1 counter">85K</div>
+                <div className="text-gray-400 text-sm">Total Votes</div>
               </div>
-            </section>
-
-            {/* Certifications */}
-            <section>
-              <div className="flex items-center gap-3 mb-6">
-                <Award className="w-5 h-5 text-orange-500" />
-                <h2 className="text-2xl font-light text-slate-800">Certifications</h2>
+              <div className="text-center">
+                <div className="text-3xl md:text-4xl font-black text-blue-400 mb-1 counter">3.2K</div>
+                <div className="text-gray-400 text-sm">Active Users</div>
               </div>
-
-              <div className="space-y-4">
-              <Link href={"https://www.udacity.com/certificate/e/42318d36-5a07-11ed-8b9b-c3420296beff"} target="_blank">
-                <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-slate-200/50">
-                  <p className="text-sm font-medium text-slate-900 mb-1">AWS AI Programming with Python</p>
-                  <p className="text-xs text-slate-500">Udacity • AWS Sponsored</p>
-                </div>
-                </Link>
-                <Link href={"https://www.udacity.com/certificate/e/f6ba5bf8-ee8f-11ed-8aeb-a7de405c1e0c"} target="_blank">
-                <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-slate-200/50">
-                  <p className="text-sm font-medium text-slate-900 mb-1">Machine Learning Fundamentals</p>
-                  <p className="text-xs text-slate-500">Udacity • AWS Sponsored</p>
-                </div>
-                </Link>
-              </div>
-            </section>
-
-            {/* Skills */}
-            <section>
-              <h2 className="text-2xl font-light text-slate-800 mb-6">Technical Skills</h2>
-              <div className="space-y-6">
-                
-                <div>
-                  <h4 className="font-medium text-slate-700 mb-3 text-sm uppercase tracking-wide">Languages</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['Go', 'Python', 'JavaScript', 'TypeScript', 'C++'].map((skill) => (
-                      <span key={skill} className="px-3 py-1 text-xs bg-slate-100 text-slate-700 rounded-full border">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-slate-700 mb-3 text-sm uppercase tracking-wide">Frameworks</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['React', 'Next.js', 'Django', 'Flask', 'TensorFlow', 'PyTorch'].map((skill) => (
-                      <span key={skill} className="px-3 py-1 text-xs bg-blue-50 text-blue-700 rounded-full border border-blue-200">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-slate-700 mb-3 text-sm uppercase tracking-wide">DevOps & Cloud</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins'].map((skill) => (
-                      <span key={skill} className="px-3 py-1 text-xs bg-green-50 text-green-700 rounded-full border border-green-200">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-slate-700 mb-3 text-sm uppercase tracking-wide">Databases</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {['PostgreSQL', 'MongoDB', 'Redis', 'MySQL'].map((skill) => (
-                      <span key={skill} className="px-3 py-1 text-xs bg-purple-50 text-purple-700 rounded-full border border-purple-200">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Footer */}
-        <footer className="mt-20 pt-8 border-t border-slate-200/50 text-center">
-          <p className="text-sm text-slate-500 font-light">
-            Crafted with precision • Ashish Rohilla © 2024
+      {/* Interactive Battle Demo */}
+      <section id="battles" className="py-20 px-6 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-6xl font-black mb-6">
+              See It In <span className="bg-gradient-to-r from-red-400 to-pink-400 bg-clip-text text-transparent">Action</span>
+            </h2>
+            <p className="text-xl text-gray-300">Real battles, real votes, real excitement</p>
+          </div>
+
+          {/* Large battle showcase */}
+          <div className="relative">
+            <div className="bg-gradient-to-br from-gray-900 to-black rounded-3xl p-8 border border-white/10 shadow-2xl backdrop-blur-xl">
+              
+              {/* Battle header */}
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 bg-red-500/20 px-4 py-2 rounded-full mb-4">
+                  <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                  <span className="text-red-300 font-medium">LIVE BATTLE</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-100">Ultimate Influencer Showdown</h3>
+              </div>
+
+              {/* Battle arena */}
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                {/* Profile A */}
+                <div className="lg:col-span-2">
+                  <div className="bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-3xl p-6 border-2 border-red-500/30 hover:border-red-400/50 transition-all group">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="relative">
+                        <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center shadow-xl">
+                          <User className="w-10 h-10 text-white" />
+                        </div>
+                        <div className="absolute -top-2 -right-2 bg-red-500 rounded-full px-2 py-1 text-xs font-bold">
+                          RED
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-bold text-white">@itsashish</h4>
+                        <p className="text-red-300 text-sm">Content Creator</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <Instagram className="w-4 h-4 text-red-400" />
+                          <span className="text-xs text-gray-400">524K followers</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="text-center mb-6">
+                      <div className="text-4xl font-black text-red-400 mb-2">1,247</div>
+                      <div className="text-red-300 text-sm font-medium">VOTES</div>
+                      <div className="w-full bg-red-900/50 rounded-full h-3 mt-3">
+                        <div className="bg-gradient-to-r from-red-500 to-pink-500 h-3 rounded-full w-3/5 shadow-lg"></div>
+                      </div>
+                    </div>
+                    
+                    <button className="w-full bg-gradient-to-r from-red-500 to-pink-500 py-4 rounded-2xl font-bold text-lg hover:from-red-600 hover:to-pink-600 transition-all transform hover:scale-105 shadow-xl group-hover:shadow-red-500/25">
+                      Vote Red Team
+                    </button>
+                  </div>
+                </div>
+
+                {/* VS Section */}
+                <div className="lg:col-span-1 flex flex-col items-center">
+                  <div className="relative">
+                    <div className="w-24 h-24 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center font-black text-2xl shadow-2xl animate-pulse">
+                      VS
+                    </div>
+                    <div className="absolute inset-0 w-24 h-24 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full animate-ping opacity-20"></div>
+                  </div>
+                  <div className="mt-4 text-center">
+                    <div className="text-sm text-gray-400">Total Votes</div>
+                    <div className="text-2xl font-bold text-white">2,103</div>
+                  </div>
+                </div>
+
+                {/* Profile B */}
+                <div className="lg:col-span-2">
+                  <div className="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl p-6 border-2 border-blue-500/30 hover:border-blue-400/50 transition-all group">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="relative">
+                        <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center shadow-xl">
+                          <User className="w-10 h-10 text-white" />
+                        </div>
+                        <div className="absolute -top-2 -right-2 bg-blue-500 rounded-full px-2 py-1 text-xs font-bold">
+                          BLUE
+                        </div>
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-bold text-white">@itsrohit</h4>
+                        <p className="text-blue-300 text-sm">Lifestyle Influencer</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <Instagram className="w-4 h-4 text-blue-400" />
+                          <span className="text-xs text-gray-400">892K followers</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="text-center mb-6">
+                      <div className="text-4xl font-black text-blue-400 mb-2">856</div>
+                      <div className="text-blue-300 text-sm font-medium">VOTES</div>
+                      <div className="w-full bg-blue-900/50 rounded-full h-3 mt-3">
+                        <div className="bg-gradient-to-r from-blue-500 to-cyan-500 h-3 rounded-full w-2/5 shadow-lg"></div>
+                      </div>
+                    </div>
+                    
+                    <button className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 py-4 rounded-2xl font-bold text-lg hover:from-blue-600 hover:to-cyan-600 transition-all transform hover:scale-105 shadow-xl group-hover:shadow-blue-500/25">
+                      Vote Blue Team
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Battle stats */}
+              <div className="mt-8 grid grid-cols-3 gap-6 text-center">
+                <div>
+                  <div className="text-2xl font-bold text-purple-400">2.1K</div>
+                  <div className="text-gray-400 text-sm">Total Votes</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-green-400">24h</div>
+                  <div className="text-gray-400 text-sm">Time Left</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-yellow-400">127</div>
+                  <div className="text-gray-400 text-sm">Shares</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works - More Visual */}
+      <section className="py-20 px-6 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-6xl font-black mb-6">
+              <span className="text-white">Create Battles in</span>
+              <br />
+              <span className="bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">4 Simple Steps</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {[
+              { icon: User, title: "Login", desc: "Quick social login", color: "from-purple-500 to-pink-500", step: "01" },
+              { icon: Coins, title: "Buy Token", desc: "₹50 per battle", color: "from-pink-500 to-red-500", step: "02" },
+              { icon: Instagram, title: "Add Profiles", desc: "Enter usernames", color: "from-blue-500 to-cyan-500", step: "03" },
+              { icon: Trophy, title: "Go Viral", desc: "Share & watch votes", color: "from-green-500 to-yellow-500", step: "04" }
+            ].map((item, i) => (
+              <div key={i} className="relative group">
+                <div className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all transform hover:scale-105 hover:-translate-y-2">
+                  <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center font-black text-lg shadow-xl">
+                    {item.step}
+                  </div>
+                  <div className={`w-16 h-16 bg-gradient-to-r ${item.color} rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl group-hover:scale-110 transition-transform`}>
+                    <item.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
+                  <p className="text-gray-300">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing - More Attractive */}
+      <section id="pricing" className="py-20 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-6xl font-black mb-6">
+            <span className="text-white">Start Your</span>
+            <br />
+            <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">Battle Empire</span>
+          </h2>
+          <p className="text-xl text-gray-300 mb-12">One simple price. Unlimited possibilities.</p>
+
+          <div className="relative max-w-md mx-auto">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl blur-xl opacity-50 animate-pulse"></div>
+            <div className="relative bg-gradient-to-br from-gray-900 to-black rounded-3xl p-8 border border-white/20 backdrop-blur-xl">
+              <div className="w-20 h-20 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl">
+                <Coins className="w-10 h-10 text-white" />
+              </div>
+              
+              <h3 className="text-2xl font-bold mb-4 text-white">Battle Token</h3>
+              <div className="text-6xl font-black text-transparent bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text mb-2">
+                ₹50
+              </div>
+              <p className="text-gray-300 mb-8">Per epic battle</p>
+              
+              <div className="space-y-4 mb-8 text-left">
+                {[
+                  "Create unlimited battles",
+                  "Real-time vote tracking",
+                  "Viral sharing links",
+                  "Mobile-optimized experience",
+                  "24/7 battle hosting"
+                ].map((feature, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-6 h-6 bg-gradient-to-r from-green-400 to-blue-400 rounded-full flex items-center justify-center flex-shrink-0">
+                      <div className="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <span className="text-gray-200">{feature}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 py-4 rounded-2xl text-lg font-bold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-xl">
+                Get Battle Token
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl md:text-7xl font-black mb-8 leading-tight">
+            <span className="text-white">Ready to Create</span>
+            <br />
+            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+              Viral Battles?
+            </span>
+          </h2>
+          
+          <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+            Join the ultimate social battleground. Create, share, and watch your battles go viral.
           </p>
-        </footer>
-      </div>
+          
+          <button className="group bg-gradient-to-r from-purple-600 to-pink-600 px-12 py-5 rounded-2xl text-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-2xl flex items-center gap-4 mx-auto">
+            Launch Famosa
+            <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
+          </button>
+        </div>
+      </section>
+
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes float-delayed {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-15px); }
+        }
+        @keyframes bounce-slow {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+          animation: float-delayed 8s ease-in-out infinite 2s;
+        }
+        .animate-bounce-slow {
+          animation: bounce-slow 4s ease-in-out infinite 1s;
+        }
+      `}</style>
+      <FamosaFooter/>
     </div>
- 
   );
 }

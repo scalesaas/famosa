@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useState, useRef } from 'react';
 import { listallimages } from '@/lib/actions/blog';
-import { onUploadImageAction } from '../blog/components/feats/file/actions/image-upload.action';
+import { onUploadImageAction } from '../battle/components/feats/file/actions/image-upload.action';
 import { Copy, Check, Upload, X, Plus } from 'lucide-react';
 import Image from 'next/image';
 const Page: React.FC = () => {

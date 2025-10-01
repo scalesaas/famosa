@@ -1,5 +1,5 @@
 import { boolean } from "zod";
-import { IBlogDetial , Icourse, IchapterDetails, IcourseSubmit } from "./types";
+import { IBattleDetail , Icourse, IchapterDetails, IcourseSubmit } from "./types";
 import { Coments } from "./types";
 export const blogDeafultValue = `
 ## Serendipity Chronicles: Tales from a Random Blog
@@ -76,20 +76,29 @@ export const blogs = [
 	},
 ];
 
-export const defaultBlog: IBlogDetial = {
-	id: " ",
-	created_at: "",
-	image: "",
-	title: "",
-	status: true,
-	meta_description: "",
-	meta_tiltle: "",
-	coments_enabled: true,
-	published_at: "",
-	slug: "",	
-	content:"",	
-	author: "",
-
+export const defaultBattle: IBattleDetail = {
+  id: "",
+  title: "",
+  participant_a_username: "",
+  participant_b_username: "",
+  participant_a_image: "",
+  participant_b_image: "",
+  participant_a_followers: "",
+  participant_b_followers: "",
+  description: "",
+  status: true,
+  creator: "",
+  created_at: "",
+  slug: "",
+  voting_enabled: true,
+  battle_duration: "24",
+  category: "general",
+  // Optional backend fields with default values
+  participant_a_votes: 0,
+  participant_b_votes: 0,
+  total_votes: 0,
+  ends_at: "",
+  is_active: true,
 };
 export const defaultlesson: IchapterDetails = {
 	catagory_id: 1,

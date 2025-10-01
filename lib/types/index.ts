@@ -14,19 +14,29 @@
 };
 
 
-export type IBlogDetial = {
-	created_at: string;
-	id: string;
-	image: string;
-	title: string;
-	status:boolean;
-	meta_description: string;
-	meta_tiltle: string;
-	coments_enabled: boolean;
-	published_at: string;
-	slug:string;
-	content:string;
-	author:string;
+export type IBattleDetail = {
+  id: "",
+  title: "",
+  participant_a_username: "",
+  participant_b_username: "",
+  participant_a_image: "",
+  participant_b_image: "",
+  participant_a_followers: "",
+  participant_b_followers: "",
+  description: "",
+  status: true,
+  creator: "",
+  created_at: "",
+  slug: "",
+  voting_enabled: true,
+  battle_duration: "24",
+  category: "general",
+  // Optional backend fields with default values
+  participant_a_votes: 0,
+  participant_b_votes: 0,
+  total_votes: 0,
+  ends_at: "",
+  is_active: true,
 };
 export type IchapterDetails = {
 	catagory_id: number

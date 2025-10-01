@@ -2,30 +2,326 @@
 import { createSupabaseServerClient } from "@/lib/supabase";
 import { IBlog, Icourse, IModule } from "@/lib/types";
 import { revalidatePath, unstable_noStore } from "next/cache";
-import { BlogFormSchema, BlogFormSchemaType, Chapterformschematype , CourseFormSchematype } from "../../app/dashboard/blog/schema";
+// import { BlogFormSchema, BlogFormSchemaType, Chapterformschematype , CourseFormSchematype } from "../../app/dashboard/blog/schema";
 const DASHBOARD = "/dashboard/blog";
-
-export async function createBlog(data: {
-	content: string;
+// Create a new battle
+export async function createBattle(data: {
 	title: string;
-	image: string;
-	author:string;
-	meta_title: string;
-	meta_description: string;
+	participant_a_username: string;
+	participant_b_username: string;
+	participant_a_image?: string;
+	participant_b_image?: string;
+	participant_a_followers: string;
+	participant_b_followers: string;
+	description: string;
+	creator: string;
 	slug: string;
 	status: boolean;
 	created_at: string;
-	coments_enabled: boolean;
-	
+	voting_enabled: boolean;
+	battle_duration: string;
+	category: string;
 }) {
-
 	const supabase = await createSupabaseServerClient();
-	const blogResult = await supabase
-		.from("blog")
+	const battleResult = await supabase
+		.from("battles")
 		.insert(data)
 		.single();
+    console.log(battleResult);
+	return battleResult;
+}
 
-    return blogResult;
+// Get battle by slug
+export async function getBattleBySlug(slug: string) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("slug", slug)
+		.single();
+
+	return battleResult;
+}
+
+// Get battle by ID
+export async function getBattleById(id: string) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("id", id)
+		.single();
+
+	return battleResult;
+}
+
+// Get battles by creator
+export async function getBattlesByCreator() {
+	const supabase = await createSupabaseServerClient();
+	const { data: { user } } = await supabase.auth.getUser()
+	console.log(user?.id);
+	const id = user?.id
+	const battleResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("creator", id)
+		.order("created_at", { ascending: false });
+
+		console.log(battleResult);
+
+	return battleResult;
+}
+
+// Get all active battles
+export async function getActiveBattles(limit: number = 10, offset: number = 0) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("status", true)
+		.eq("is_active", true)
+		.order("created_at", { ascending: false })
+		.range(offset, offset + limit - 1);
+
+	return battleResult;
+}
+
+// Get battles by category
+export async function getBattlesByCategory(category: string, limit: number = 10) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("category", category)
+		.eq("status", true)
+		.eq("is_active", true)
+		.order("total_votes", { ascending: false })
+		.limit(limit);
+
+	return battleResult;
+}
+
+// Get trending battles (most votes in last 24 hours)
+export async function getTrendingBattles(limit: number = 10) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("status", true)
+		.eq("is_active", true)
+		.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
+		.order("total_votes", { ascending: false })
+		.limit(limit);
+
+	return battleResult;
+}
+
+// Update battle
+export async function updateBattle(id: string, data: Partial<{
+	title: string;
+	participant_a_username: string;
+	participant_b_username: string;
+	participant_a_image: string;
+	participant_b_image: string;
+	participant_a_followers: string;
+	participant_b_followers: string;
+	description: string;
+	status: boolean;
+	voting_enabled: boolean;
+	battle_duration: string;
+	category: string;
+}>) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.update(data)
+		.eq("id", id)
+		.single();
+
+	return battleResult;
+}
+
+// Delete battle
+export async function deleteBattle(id: string) {
+	const supabase = await createSupabaseServerClient();
+	const battleResult = await supabase
+		.from("battles")
+		.delete()
+		.eq("id", id);
+
+	return battleResult;
+}
+
+// Cast a vote
+export async function castVote(battleId: string, votedFor: 'A' | 'B', userId?: string, userIp?: string) {
+	const supabase = await createSupabaseServerClient();
+	
+	// First check if battle is still active
+	const { data: battle } = await supabase
+		.from("battles")
+		.select("ends_at, is_active, voting_enabled")
+		.eq("id", battleId)
+		.single();
+
+	if (!battle || !battle.is_active || !battle.voting_enabled) {
+		return { error: { message: "Battle is not accepting votes" } };
+	}
+
+	if (new Date(battle.ends_at) < new Date()) {
+		return { error: { message: "Battle has ended" } };
+	}
+
+	const voteData: any = {
+		battle_id: battleId,
+		voted_for: votedFor,
+	};
+
+	if (userId) {
+		voteData.user_id = userId;
+	}
+	if (userIp) {
+		voteData.user_ip = userIp;
+	}
+
+	const voteResult = await supabase
+		.from("battle_votes")
+		.insert(voteData)
+		.single();
+
+	return voteResult;
+}
+
+// Get battle votes
+export async function getBattleVotes(battleId: string) {
+	const supabase = await createSupabaseServerClient();
+	const votesResult = await supabase
+		.from("battle_votes")
+		.select("*")
+		.eq("battle_id", battleId)
+		.order("created_at", { ascending: false });
+
+	return votesResult;
+}
+
+// Get user's vote for a specific battle
+export async function getUserVote(battleId: string, userId?: string, userIp?: string) {
+	const supabase = await createSupabaseServerClient();
+	
+	let query = supabase
+		.from("battle_votes")
+		.select("voted_for")
+		.eq("battle_id", battleId);
+
+	if (userId) {
+		query = query.eq("user_id", userId);
+	} else if (userIp) {
+		query = query.eq("user_ip", userIp);
+	} else {
+		return { data: null, error: { message: "User ID or IP required" } };
+	}
+
+	const voteResult = await query.single();
+	return voteResult;
+}
+
+// Get battle statistics
+export async function getBattleStats(battleId: string) {
+	const supabase = await createSupabaseServerClient();
+	const statsResult = await supabase
+		.from("battle_stats")
+		.select("*")
+		.eq("id", battleId)
+		.single();
+
+	return statsResult;
+}
+
+// Search battles
+export async function searchBattles(query: string, limit: number = 10) {
+	const supabase = await createSupabaseServerClient();
+	const searchResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("status", true)
+		.or(`title.ilike.%${query}%,participant_a_username.ilike.%${query}%,participant_b_username.ilike.%${query}%,description.ilike.%${query}%`)
+		.order("created_at", { ascending: false })
+		.limit(limit);
+
+	return searchResult;
+}
+
+// Get battle leaderboard (top voted battles)
+export async function getBattleLeaderboard(limit: number = 20) {
+	const supabase = await createSupabaseServerClient();
+	const leaderboardResult = await supabase
+		.from("battles")
+		.select("*")
+		.eq("status", true)
+		.order("total_votes", { ascending: false })
+		.limit(limit);
+
+	return leaderboardResult;
+}
+
+// Get user's voting history
+export async function getUserVotingHistory(userId: string, limit: number = 50) {
+	const supabase = await createSupabaseServerClient();
+	const historyResult = await supabase
+		.from("battle_votes")
+		.select(`
+			*,
+			battles:battle_id (
+				title,
+				slug,
+				participant_a_username,
+				participant_b_username
+			)
+		`)
+		.eq("user_id", userId)
+		.order("created_at", { ascending: false })
+		.limit(limit);
+
+	return historyResult;
+}
+
+// Deactivate expired battles (utility function)
+export async function deactivateExpiredBattles() {
+	const supabase = await createSupabaseServerClient();
+	const result = await supabase.rpc('deactivate_expired_battles');
+	return result;
+}
+
+// Get battle analytics for creator
+export async function getBattleAnalytics() {
+	const supabase = await createSupabaseServerClient();
+	const { data: { user } } = await supabase.auth.getUser()
+	const id = user?.id
+	
+	// Get total battles, votes, and engagement stats
+	const analyticsResult = await supabase
+		.from("battles")
+		.select(`
+			id,
+			title,
+			created_at,
+			total_votes,
+			participant_a_votes,
+			participant_b_votes,
+			participant_a_username,
+			participant_b_username,
+			category,
+			is_active,
+			battle_votes (
+				created_at
+			)
+		`)
+		.eq("creator", id)
+		.order("created_at", { ascending: false });
+
+
+		console.log(analyticsResult);
+
+	return analyticsResult;
 }
 
 export async function adddidigitalproduct(data: {
@@ -312,64 +608,6 @@ export async function updateBlogById(blogId: string, data: IBlog) {
 	revalidatePath(DASHBOARD);
 	revalidatePath("/blog/" + blogId);
 	return JSON.stringify(result);
-}
-
-export async function updateBlogDetail(
-	id: string,
-	data: BlogFormSchemaType
-) {
-	const supabase = await createSupabaseServerClient();
-	const resultBlog = await supabase
-		.from("blog")
-		.update(data)
-		.eq("id", id);
-	if (resultBlog) {
-		return (resultBlog);
-	} else {
-		revalidatePath(DASHBOARD);
-	}
-}
-
-
-
-
-export async function updatechapter(
-	id: number,
-	data: Chapterformschematype
-) {
-	const supabase = await createSupabaseServerClient();
-	const resultchapter = await supabase
-		.from("chapters")
-		.update(data)
-		.eq("id", id);
-		console.log(data);
-
-	
-	if (resultchapter) {
-		console.log(resultchapter);
-		return (resultchapter);
-	} else {
-		revalidatePath(DASHBOARD);
-	}
-}
-
-export async function updateCoursebyid(
-	id: string,
-	data: CourseFormSchematype
-) {
-	const supabase = await createSupabaseServerClient();
-	const resultcourse = await supabase
-		.from("course")
-		.update(data)
-		.eq("id", id);
-	console.log(data);
-
-	if (resultcourse) {
-		console.log(resultcourse);
-		return (resultcourse);
-	} else {
-		revalidatePath(DASHBOARD);
-	}
 }
 
 export async function deleteBlogById(blogId: string) {

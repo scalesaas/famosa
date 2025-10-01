@@ -1,11 +1,7 @@
-import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import Sessioprovider from '@/components/session-provider'
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/react"
-
-import ReactQueryProvider from './dashboard/blog/components/query-client-provider/query-client-provider';
-
 import { SpeedInsights } from "@vercel/speed-insights/next"
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -13,7 +9,7 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
-  title: 'Hardware garage',
+  title: 'Famosa garage',
   description: 'one of the best Enginner ',
 }
 
@@ -41,15 +37,12 @@ export default function RootLayout({
 
       </head>
       <body>
-        <ReactQueryProvider>
         <ThemeProvider
             attribute="class"
             defaultTheme="light"
             enableSystem
             disableTransitionOnChange
           >
-
-          
             <main className='w-full mx-4'>
               <Analytics/>
               <SpeedInsights/>
@@ -58,7 +51,6 @@ export default function RootLayout({
           </ThemeProvider>
           <Toaster />
           <Sessioprovider/>
-          </ReactQueryProvider>
       </body>
     </html>
   )

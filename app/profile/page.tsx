@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Edit, Github, Instagram, Linkedin, User, Mail, Upload, Camera, X } from "lucide-react";
-import { onUploadImageAction } from '../dashboard/blog/components/feats/file/actions/image-upload.action';
+import { onUploadImageAction } from '../dashboard/battle/components/feats/file/actions/image-upload.action';
 
 // Define interface for instructor data
 interface InstructorData {
